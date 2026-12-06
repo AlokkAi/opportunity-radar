@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-navy-950 font-sans text-slate-200 antialiased;
+  }
+  ::selection {
+    @apply bg-neon/30 text-white;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-electric;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .card {
+    @apply rounded-xl border border-navy-600/70 bg-navy-800/60 backdrop-blur transition duration-300;
+  }
+  .card-hover {
+    @apply hover:-translate-y-0.5 hover:border-neon/40 hover:shadow-[0_0_30px_-12px_rgba(0,245,140,0.35)];
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-neon text-navy-950 hover:bg-neon-dim;
+  }
+  .btn-secondary {
+    @apply btn border border-electric/50 text-electric hover:bg-electric/10;
+  }
+  .btn-ghost {
+    @apply btn border border-navy-600 text-slate-300 hover:border-slate-400 hover:text-white;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(47, 140, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47, 140, 255, 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
